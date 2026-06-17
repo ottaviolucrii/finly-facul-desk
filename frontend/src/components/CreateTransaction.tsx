@@ -48,11 +48,14 @@ export default function CreateTransaction() {
         body: JSON.stringify(payload),
       });
 
+      const result = await response.json();
+
       if (response.ok) {
-        alert('Transação registrada com sucesso!');
+        console.log('Dados salvos:', result); 
+        alert('Criado com sucesso!');
         reset(); 
       } else {
-        alert('Erro ao registrar transação.');
+        alert(`Erro: ${result.message || 'Falha na operação.'}`);
       }
     } catch (error) {
       console.error('Erro de conexão:', error);

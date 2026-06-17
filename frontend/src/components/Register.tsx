@@ -3,7 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { TextField, Button, Box, Typography, Container, Paper } from '@mui/material';
 
-// Schema de validação usando Yup conforme exigido no laboratório
+// Schema de validação usando Yup 
 const schema = yup.object({
   nomeCompleto: yup.string().required('Nome completo é obrigatório'),
   email: yup.string().email('E-mail inválido').required('E-mail obrigatório'),
@@ -15,7 +15,6 @@ export default function Register() {
     resolver: yupResolver(schema)
   });
 
-  // Função que envia os dados para o seu backend Fastify
   const onSubmit = async (data: any) => {
     try {
       const response = await fetch('http://localhost:3000/register', {
@@ -29,17 +28,19 @@ export default function Register() {
           password: data.senha,
         }),
       });
+      //response
+      const result = await response.json();
 
-      if (!response.ok) {
-        throw new Error('Erro ao registrar usuário');
+      if (response.ok) {
+        alert('Cadastro realizado com sucesso!');
+        console.log('Dados:', result);
+      } else {
+        alert(`Aviso do servidor: ${result.message || 'Erro ao processar o cadastro'}`);
       }
 
-      const result = await response.json();
-      alert('Cadastro realizado com sucesso!');
-      console.log('Resposta do servidor:', result);
     } catch (error) {
-      console.error('Erro:', error);
-      alert('Falha ao conectar com o servidor. Verifique se o backend está rodando.');
+      console.error('Erro de rede:', error);
+      alert('Servidor offline. Verifique se o backend está rodando.');
     }
   };
 

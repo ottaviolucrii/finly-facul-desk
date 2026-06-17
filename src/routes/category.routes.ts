@@ -21,18 +21,18 @@ export async function categoryRoutes(fastify: FastifyInstance) {
     }
   });
   
-  // 1. Rota para Listar Todas as Categorias
+  // Rota para Listar Todas as Categorias
   fastify.get('/', getCategorySchema, categoryController.get);
 
-  // 2. Rota para Buscar uma Categoria pelo ID
+  //  Rota para Buscar uma Categoria pelo ID
   fastify.get('/:id', getCategoryByIdSchema, categoryController.getById);
 
-  // 3. Rota para Criar uma Nova Categoria
+  //  Rota para Criar uma Nova Categoria
   fastify.post('/', postCategorySchema, categoryController.post);
 
-  // 4. Rota para Atualizar dados da Categoria
+  //  Rota para Atualizar dados da Categoria
   fastify.put('/:id', putCategorySchema, categoryController.put);
 
-  // 5. Rota para Deletar a Categoria
+  //  Rota para Deletar a Categoria
   fastify.delete('/:id', deleteCategorySchema, categoryController.delete);
 }

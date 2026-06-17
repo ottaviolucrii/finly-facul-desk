@@ -2,11 +2,11 @@ import type { FastifyRequest, FastifyReply } from 'fastify';
 import { TransactionRepository } from '../repositories/TransactionRepository.js';
 
 export class TransactionController {
-  //  Instanciamos o repositório
+  //  Instancia o repositório
   private repository = new TransactionRepository();
 
   get = async (request: FastifyRequest, reply: FastifyReply) => {
-    // Usa o 'as any' ou a tipagem do arquivo .d.ts acima
+    
     const profileId = (request.user as any).sub;
     
     

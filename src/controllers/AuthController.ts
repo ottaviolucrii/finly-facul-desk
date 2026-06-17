@@ -77,12 +77,12 @@ export class AuthController {
         },
       );
 
-      // 3. Resposta de sucesso
+      //  sucesso
       return reply.send({
         token,
         profile: {
           id: profile.id,
-          full_name: profile.full_name, // Pegando direto do objeto profile
+          full_name: profile.full_name, 
         },
       });
     } catch (error) {
